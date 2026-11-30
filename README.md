@@ -1,6 +1,6 @@
 # IDC — Indice di Distruttività della Cacata
 
-Versione 1.0
+Versione 1.1
 
 Applicazione statica in italiano per valutare un evento defecatorio attraverso nove categorie. Progetto sperimentale, non diagnostico.
 
@@ -21,6 +21,13 @@ Apri http://127.0.0.1:8000. Non aprire direttamente index.html: il browser potre
 - Cronologia locale, eliminazione degli eventi, media e record per configurazione identica.
 - Protocollo completo consultabile nella pagina Protocollo.
 - Legenda delle classi di distruttività e interfaccia responsive con modalità scura.
+
+## Novità 1.1
+
+- Nove fenotipi, assegnati in ordine di priorità secondo le regole in config.json. Non modificano il punteggio IDC.
+- Scheda PNG con radar, barre, punteggi e fenotipo; condivisione nativa ove supportata, download come alternativa.
+- PWA installabile da Safari (iPhone) o Chrome (Android). Dopo il primo caricamento online e il completamento della cache, funziona offline. La cronologia resta locale; un’app installata può avere uno spazio di archiviazione distinto dal browser.
+- Gli eventi precedenti sono conservati; se privi di regole fenotipiche, vengono classificati con le regole correnti. Nessuna modifica degli eventi.
 
 ## Modificare il protocollo
 
@@ -51,6 +58,8 @@ La cronologia usa localStorage, non un database remoto. Ogni evento conserva dat
 ## Pubblicazione con GitHub Pages
 
 Per un repository personale con GitHub Free, rendi pubblico il repository solo quando sei pronto. Apri Settings → Pages, scegli Deploy from a branch, branch main e cartella / (root), poi Save. Il sito sarà disponibile all'indirizzo https://igorsman.github.io/idc-calculator/ dopo il completamento del deploy. Verifica prima la visibilità desiderata: un sito Pages può essere pubblico anche se il repository è privato su un piano compatibile.
+
+Per le release successive, incrementare anche la versione della cache in service-worker.js quando cambia l’applicazione. Il service worker aggiorna il pacchetto al successivo ciclo di installazione; chiudere le schede precedenti per attivarlo.
 
 ## Verifiche prima della pubblicazione
 
