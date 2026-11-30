@@ -1,6 +1,6 @@
 {
   "name": "Indice di Distruttività della Cacata",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Valuta un singolo evento defecatorio su nove categorie.",
   "categories": [
     {
@@ -187,5 +187,150 @@
     "Disastro sanitario",
     "Catastrofe fecale",
     "Apocalisse intestinale"
+  ],
+  "phenotypes": [
+    {
+      "id": "apocalypse",
+      "name": "L’apocalisse totale",
+      "description": "Distruttività diffusa.",
+      "rule": "Almeno 4 categorie ≥ 8 oppure IDC ≥ 8,50.",
+      "any": [
+        {
+          "count": {
+            "min": 8,
+            "atLeast": 4
+          }
+        },
+        {
+          "total": 850
+        }
+      ],
+      "color": "#a12d59"
+    },
+    {
+      "id": "eruption",
+      "name": "L’eruzione",
+      "description": "Espulsione violenta e liquida.",
+      "rule": "Esplosività ≥ 8 e liquidità ≥ 7.",
+      "any": [
+        {
+          "min": {
+            "ESP": 8,
+            "LIQ": 7
+          }
+        }
+      ],
+      "color": "#c34c24"
+    },
+    {
+      "id": "hygiene",
+      "name": "L’incubo igienico",
+      "description": "Pulizia impegnativa.",
+      "rule": "SAS ≥ 8, STA ≥ 8 oppure entrambe ≥ 7.",
+      "any": [
+        {
+          "min": {
+            "SAS": 8
+          }
+        },
+        {
+          "min": {
+            "STA": 8
+          }
+        },
+        {
+          "min": {
+            "SAS": 7,
+            "STA": 7
+          }
+        }
+      ],
+      "color": "#087e80"
+    },
+    {
+      "id": "chemical",
+      "name": "L’arma chimica",
+      "description": "Impatto olfattivo dominante.",
+      "rule": "Puzza ≥ 8.",
+      "any": [
+        {
+          "min": {
+            "PUZ": 8
+          }
+        }
+      ],
+      "color": "#657c21"
+    },
+    {
+      "id": "pain",
+      "name": "Il trauma fisico",
+      "description": "Dolore fisico marcato.",
+      "rule": "Sofferenza fisica ≥ 8.",
+      "any": [
+        {
+          "min": {
+            "SOF": 8
+          }
+        }
+      ],
+      "color": "#a23a52"
+    },
+    {
+      "id": "timer",
+      "name": "La bomba a orologeria",
+      "description": "Urgenza estrema.",
+      "rule": "Urgenza ≥ 8.",
+      "any": [
+        {
+          "min": {
+            "URG": 8
+          }
+        }
+      ],
+      "color": "#ac6418"
+    },
+    {
+      "id": "concert",
+      "name": "Il concerto da bagno",
+      "description": "Impatto acustico dominante.",
+      "rule": "Rumorosità ≥ 8.",
+      "any": [
+        {
+          "min": {
+            "RUM": 8
+          }
+        }
+      ],
+      "color": "#7851b2"
+    },
+    {
+      "id": "torpedo",
+      "name": "Il siluro",
+      "description": "Quantità elevata e consistenza solida.",
+      "rule": "Quantità ≥ 7, liquidità ≤ 4 ed esplosività da 4 a 7.",
+      "any": [
+        {
+          "min": {
+            "GRA": 7,
+            "ESP": 4
+          },
+          "max": {
+            "LIQ": 4,
+            "ESP": 7
+          }
+        }
+      ],
+      "color": "#2466ad"
+    },
+    {
+      "id": "mixed",
+      "name": "Profilo misto",
+      "description": "Nessun fenotipo specifico.",
+      "rule": "Nessuna delle condizioni precedenti.",
+      "any": [
+        {}
+      ],
+      "color": "#626c7a"
+    }
   ]
 }
