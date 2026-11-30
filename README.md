@@ -1,6 +1,6 @@
 # IDC — Indice di Distruttività della Cacata
 
-Versione 0.5 · beta
+Versione 1.0
 
 Applicazione statica in italiano per valutare un evento defecatorio attraverso nove categorie. Progetto sperimentale, non diagnostico.
 
@@ -20,15 +20,13 @@ Apri http://127.0.0.1:8000. Non aprire direttamente index.html: il browser potre
 - Report copiabile e immagine PNG con grafico, risultato e voti.
 - Cronologia locale, eliminazione degli eventi, media e record per configurazione identica.
 - Protocollo completo consultabile nella pagina Protocollo.
-- Impostazioni modificabili senza codice, importazione ed esportazione JSON.
+- Legenda delle classi di distruttività e interfaccia responsive con modalità scura.
 
 ## Modificare il protocollo
 
-Apri Impostazioni, cambia nomi, descrizioni, pesi, criteri o classi. I pesi devono essere interi non negativi e sommare a 100. Ogni categoria deve avere 11 criteri. Mantieni nove categorie e 11 classi.
+Il proprietario modifica direttamente `config.json` nel repository. Apri il file su GitHub e premi la matita per modificare nome, descrizione, versione, pesi, criteri o classi. Salva con Commit changes. I pesi devono essere interi non negativi e sommare a 100; mantieni nove categorie, undici criteri per categoria e undici classi. Non occorre modificare JavaScript.
 
-Salva per provare le modifiche sul tuo browser. Per renderle disponibili agli altri, esporta config.json e sostituisci il file omonimo nel repository. Incrementa la versione del protocollo quando ne modifichi i criteri o i pesi. Ripristina originali rimuove la configurazione locale e usa quella distribuita dal sito.
-
-Le impostazioni non sono un pannello amministrativo autenticato: ciascun visitatore può personalizzare solo il proprio browser. Nessun token o segreto nel frontend.
+Il sito usa esclusivamente la configurazione distribuita dal repository; non esiste un pannello di impostazioni pubblico. Le vecchie preferenze locali non vengono più lette. La cronologia precedente viene mantenuta.
 
 ## Pesi iniziali
 
@@ -48,19 +46,19 @@ IDC = somma(peso × voto) / 100. La classe è la parte intera del risultato. Il 
 
 ## Dati e privacy
 
-La cronologia usa localStorage, non un database remoto. Ogni evento conserva data, voti, risultato e copia della configurazione utilizzata. La cancellazione dei dati del browser elimina la cronologia. Non c'è sincronizzazione tra dispositivi. Le statistiche escludono eventi con configurazioni differenti.
+La cronologia usa localStorage, non un database remoto. Ogni evento conserva data, voti, risultato e copia della configurazione utilizzata. La cancellazione dei dati del browser elimina la cronologia. Non c'è sincronizzazione tra dispositivi. Le statistiche includono eventi con categorie, criteri, pesi e classi identici, anche se cambia la versione dell'interfaccia.
 
-## Pubblicazione
+## Pubblicazione con GitHub Pages
 
-Il repository resta privato durante le prove. Quando si decide di pubblicare, verificare disponibilità e visibilità di GitHub Pages per il proprio piano. Non ci sono dipendenze esterne o procedure di build.
+Per un repository personale con GitHub Free, rendi pubblico il repository solo quando sei pronto. Apri Settings → Pages, scegli Deploy from a branch, branch main e cartella / (root), poi Save. Il sito sarà disponibile all'indirizzo https://igorsman.github.io/idc-calculator/ dopo il completamento del deploy. Verifica prima la visibilità desiderata: un sito Pages può essere pubblico anche se il repository è privato su un piano compatibile.
 
 ## Verifiche prima della pubblicazione
 
 - Tutti i voti a 0 e a 10 restituiscono rispettivamente 0,00 e 10,00.
 - Un solo voto a 10 per Quantità restituisce 1,60.
 - Un campo mancante impedisce il salvataggio.
-- Pesi diversi da 100 impediscono l'applicazione della configurazione.
-- Provare copia, PNG, persistenza, ripristino e importazione su Safari e Firefox mobile/desktop.
+- Pesi diversi da 100 impediscono il caricamento della configurazione.
+- Provare copia, PNG, persistenza e navigazione su Safari e Firefox mobile/desktop.
 
 ## Limiti
 
