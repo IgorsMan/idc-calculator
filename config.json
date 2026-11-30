@@ -1,0 +1,191 @@
+{
+  "name": "Indice di Distruttività della Cacata",
+  "version": "0.5",
+  "description": "Valuta un singolo evento defecatorio su nove categorie.",
+  "categories": [
+    {
+      "id": "GRA",
+      "name": "Quantità",
+      "weight": 16,
+      "description": "Volume complessivo stimato, senza acqua, carta o urina. Non manipolare le feci.",
+      "criteria": [
+        "Nessuna produzione",
+        "1–25 mL",
+        "26–50 mL",
+        "51–100 mL",
+        "101–150 mL",
+        "151–200 mL",
+        "201–300 mL",
+        "301–400 mL",
+        "401–500 mL",
+        "501–750 mL",
+        "Oltre 750 mL"
+      ]
+    },
+    {
+      "id": "LIQ",
+      "name": "Liquidità",
+      "weight": 10,
+      "description": "Consistenza prevalente per volume; adattamento non clinico della scala di Bristol.",
+      "criteria": [
+        "Palline separate molto dure",
+        "Massa dura e grumosa",
+        "Massa compatta con crepe",
+        "Massa liscia e ben formata",
+        "Frammenti morbidi con bordi definiti",
+        "Pastosa, parzialmente formata",
+        "Poltigliosa con bordi irregolari",
+        "Semiliquida con frammenti",
+        "Prevalentemente liquida",
+        "Quasi interamente liquida",
+        "Acquosa senza solidi visibili"
+      ]
+    },
+    {
+      "id": "SAS",
+      "name": "Sporcizia dell'ass",
+      "weight": 16,
+      "description": "Una passata usa una superficie pulita della carta. Il bidet abituale non conta come lavaggio necessario. Non insistere con la pulizia per misurare il voto.",
+      "criteria": [
+        "Carta pulita alla prima verifica",
+        "Una passata con tracce",
+        "2 passate",
+        "3 passate",
+        "4–5 passate",
+        "6–7 passate",
+        "8–10 passate",
+        "Oltre 10 passate",
+        "Lavaggio necessario per rimuovere residui",
+        "Contaminazione delle natiche",
+        "Contaminazione di altre regioni corporee o indumenti"
+      ]
+    },
+    {
+      "id": "STA",
+      "name": "Sporcizia della tazza",
+      "weight": 12,
+      "description": "Prima dello scarico, escludendo materiale immerso. Scegli il criterio più alto applicabile.",
+      "criteria": [
+        "Nessuna traccia",
+        "Una traccia puntiforme",
+        "Poche tracce puntiformi",
+        "Altre tracce su meno del 5% della ceramica visibile",
+        "Dal 5% a meno del 10%",
+        "Dal 10% a meno del 20%",
+        "Dal 20% a meno del 30%",
+        "Dal 30% a meno del 50%",
+        "Almeno il 50%",
+        "Bordo o seduta contaminati",
+        "Contaminazione esterna al sanitario"
+      ]
+    },
+    {
+      "id": "PUZ",
+      "name": "Puzza",
+      "weight": 12,
+      "description": "Picco di intensità percepita, non durata dell'odore.",
+      "criteria": [
+        "Assente",
+        "Appena percepibile",
+        "Debole",
+        "Riconoscibile ma non fastidiosa",
+        "Moderatamente sgradevole",
+        "Intensa e fastidiosa",
+        "Molto intensa, desiderio di ventilare",
+        "Desiderio di allontanarsi",
+        "Difficilmente tollerabile",
+        "Nausea o conati",
+        "Completamente intollerabile"
+      ]
+    },
+    {
+      "id": "ESP",
+      "name": "Esplosività",
+      "weight": 14,
+      "description": "Rapidità e violenza dell'espulsione; non valutare rumore, liquidità o contaminazione.",
+      "criteria": [
+        "Nessuna espulsione",
+        "Estremamente lenta e graduale",
+        "Lenta e controllata",
+        "Regolare e progressiva",
+        "Moderatamente rapida",
+        "Rapida con lieve impulso",
+        "Singolo impulso marcato",
+        "Violenta o più impulsi marcati",
+        "Fortemente impulsiva, difficile da modulare",
+        "Estremamente violenta, quasi incontrollabile",
+        "Improvvisa, massimamente violenta e non modulabile"
+      ]
+    },
+    {
+      "id": "RUM",
+      "name": "Rumorosità",
+      "weight": 6,
+      "description": "Picco acustico percepito; escludere scarico, vocalizzazioni e rumori esterni.",
+      "criteria": [
+        "Silenziosa",
+        "Appena udibile",
+        "Fruscio leggero",
+        "Sussurro",
+        "Debole ma distinguibile",
+        "Conversazione tranquilla",
+        "Conversazione animata",
+        "Forte e improvvisa",
+        "Paragonabile a un grido",
+        "Eccezionalmente forte",
+        "Percepita come assordante"
+      ]
+    },
+    {
+      "id": "URG",
+      "name": "Urgenza",
+      "weight": 8,
+      "description": "Tempo residuo stimato al picco di urgenza. Non trattenere volontariamente per misurarlo.",
+      "criteria": [
+        "Nessuna urgenza",
+        "Oltre 60 minuti",
+        "30–60 minuti",
+        "15–meno di 30 minuti",
+        "10–meno di 15 minuti",
+        "5–meno di 10 minuti",
+        "2–meno di 5 minuti",
+        "1–meno di 2 minuti",
+        "30–meno di 60 secondi",
+        "Meno di 30 secondi con controllo",
+        "Perdita involontaria del controllo"
+      ]
+    },
+    {
+      "id": "SOF",
+      "name": "Sofferenza fisica",
+      "weight": 6,
+      "description": "Picco di dolore, crampi o bruciore; non sommare dolori diversi. Adattamento descrittivo della NRS.",
+      "criteria": [
+        "Nessun dolore",
+        "Appena percepibile",
+        "Lieve",
+        "Evidente ma tollerabile",
+        "Moderato",
+        "Moderatamente intenso",
+        "Intenso, difficile da ignorare",
+        "Molto intenso",
+        "Severo, interferisce con attività",
+        "Quasi insopportabile",
+        "Peggior dolore immaginabile"
+      ]
+    }
+  ],
+  "classes": [
+    "Impatto trascurabile",
+    "Innocua",
+    "Disturbo lieve",
+    "Ordinaria",
+    "Evento significativo",
+    "Distruttività moderata",
+    "Evento severo",
+    "Devastazione localizzata",
+    "Disastro sanitario",
+    "Catastrofe fecale",
+    "Apocalisse intestinale"
+  ]
+}
