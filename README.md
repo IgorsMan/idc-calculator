@@ -1,6 +1,6 @@
 # IDC — Indice di Distruttività della Cacata
 
-Versione 1.2
+Versione 1.5
 
 Applicazione statica in italiano per valutare un evento defecatorio attraverso nove categorie. Progetto sperimentale, non diagnostico.
 
@@ -21,6 +21,12 @@ Apri http://127.0.0.1:8000. Non aprire direttamente index.html: il browser potre
 - Cronologia locale, eliminazione degli eventi, media e record per configurazione identica.
 - Protocollo completo consultabile nella pagina Protocollo.
 - Legenda delle classi di distruttività e interfaccia responsive con modalità scura.
+
+## Novità 1.5
+
+- Tutte le nove categorie hanno illustrazioni dinamiche SVG (11 stati per categoria), con interfaccia e slider uniformi.
+- Puzza: reazioni del personaggio; Esplosività: dinamica di espulsione; Rumorosità: orecchio e onde; Sofferenza fisica: postura e dolore percepito.
+- Criteri, nomenclatura, pesi, fenotipi e compatibilità statistica con la 1.2 invariati. Le illustrazioni sono indicative, non misurazioni.
 
 ## Novità 1.2
 
