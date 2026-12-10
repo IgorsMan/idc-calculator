@@ -1,5 +1,5 @@
 "use strict";
-const CACHE="idc-shell-1.2-ui-puz";
+const CACHE="idc-shell-1.2-ui-esp";
 const ASSETS=["./","./index.html","./styles.css","./app.js","./phenotypes.js","./scales.js","./config.json","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:"reload"})));})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith("idc-shell-")&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
