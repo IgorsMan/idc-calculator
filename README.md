@@ -1,6 +1,6 @@
 # IDC — Indice di Distruttività della Cacata
 
-Versione 1.1
+Versione 1.2
 
 Applicazione statica in italiano per valutare un evento defecatorio attraverso nove categorie. Progetto sperimentale, non diagnostico.
 
@@ -21,6 +21,14 @@ Apri http://127.0.0.1:8000. Non aprire direttamente index.html: il browser potre
 - Cronologia locale, eliminazione degli eventi, media e record per configurazione identica.
 - Protocollo completo consultabile nella pagina Protocollo.
 - Legenda delle classi di distruttività e interfaccia responsive con modalità scura.
+
+## Novità 1.2
+
+- Quantità in kg e grammi, con 11 illustrazioni SVG diverse. Il voto 0 indica una quantità minima positiva; il 10 richiede oltre 1 kg.
+- Urgenza con titolo, descrizione, intervallo temporale e indicatore semicircolare. Il voto 10 è riservato alla perdita involontaria del controllo.
+- Le soglie sono convenzionali e le quantità stimate visivamente, non misurate. Non manipolare le feci e non trattenere lo stimolo per ottenere un voto.
+- Pesi invariati. Gli eventi precedenti conservano la configurazione originale; media e record della configurazione attuale non mescolano protocolli diversi.
+- I testi delle due scale sono in config.json (titles, criteria, details); le illustrazioni sono in scales.js. Per modificare una scala aggiornare insieme le tre liste da 11 elementi.
 
 ## Novità 1.1
 
