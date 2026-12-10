@@ -51,8 +51,8 @@ function liquidityIllustration(n){
  }
  return svg;
 }
-function hasScaleIllustration(id){return ["GRA","URG","LIQ","SAS"].includes(id)}
-function scaleIllustration(id,n){switch(id){case "GRA":return quantityIllustration(n);case "URG":return urgencyIllustration(n);case "LIQ":return liquidityIllustration(n);case "SAS":return personalHygieneIllustration(n);default:return null}}
+function hasScaleIllustration(id){return ["GRA","URG","LIQ","SAS","STA"].includes(id)}
+function scaleIllustration(id,n){switch(id){case "GRA":return quantityIllustration(n);case "URG":return urgencyIllustration(n);case "LIQ":return liquidityIllustration(n);case "SAS":return personalHygieneIllustration(n);case "STA":return toiletHygieneIllustration(n);default:return null}}
 
 function personalHygieneIllustration(n){
  const svg=scaleSvg("0 0 250 190");svg.classList.add("scale-category-art");
@@ -91,5 +91,49 @@ function personalHygieneIllustration(n){
   path("M0 7h58",{stroke:"#60798e","stroke-width":4},clothes);
   path("M12 11 Q30 4 43 14 Q49 29 33 32 Q12 34 12 11Z",{fill:"#986237",opacity:.9},clothes);
  }
+ return svg;
+}
+
+let toiletIllustrationSerial=0;
+function toiletHygieneIllustration(n){
+ const svg=scaleSvg("0 0 280 300");svg.classList.add("scale-category-art");
+ const part=(tag,attrs,parent=svg)=>scalePart(parent,tag,attrs);
+ const path=(d,attrs,parent=svg)=>part("path",{d,...attrs},parent);
+ const ellipse=(cx,cy,rx,ry,attrs,parent=svg)=>part("ellipse",{cx,cy,rx,ry,...attrs},parent);
+ const id="idc-toilet-"+(++toiletIllustrationSerial),url=k=>"url(#"+id+"-"+k+")",defs=part("defs",{});
+ function gradient(k,stops,diagonal=false){const g=part("linearGradient",{id:id+"-"+k,x1:"0%",y1:"0%",x2:diagonal?"100%":"0%",y2:"100%"},defs);for(const [offset,color] of stops)part("stop",{offset,"stop-color":color},g)}
+ gradient("ceramic",[["0%","#ffffff"],["100%","#d9e0e6"]],true);
+ gradient("inner",[["0%","#d5dde5"],["45%","#ffffff"],["100%","#cbd6df"]]);
+ gradient("water",[["0%","#d9eff5"],["100%","#a6cedf"]]);
+ const bowl="M75 112 C75 80 205 80 205 112 C214 162 188 230 140 238 C92 230 66 162 75 112Z";
+ const clip=part("clipPath",{id:id+"-clip"},defs);path(bowl,{},clip);
+ ellipse(145,275,96,13,{fill:"currentColor",opacity:.06});
+ if(n===10){const g=part("g",{fill:"#986237",opacity:.85});for(const d of ["M34 195 Q12 206 22 224 Q48 239 56 216 Q58 204 34 195Z","M231 166 Q257 152 269 174 Q275 196 251 197 Q228 193 231 166Z","M79 267 Q67 255 55 270 Q45 288 74 288 Q91 285 79 267Z"])path(d,{},g);ellipse(217,265,17,10,{transform:"rotate(-25 217 265)"},g);part("circle",{cx:24,cy:152,r:5},g);part("circle",{cx:252,cy:230,r:7},g);ellipse(168,286,10,5,{},g)}
+ part("rect",{x:61,y:12,width:158,height:66,rx:17,fill:url("ceramic"),stroke:"#a5b0bc","stroke-width":1.8});
+ part("rect",{x:69,y:19,width:142,height:49,rx:12,fill:"#edf1f4",stroke:"#cbd2da"});
+ part("rect",{x:127,y:30,width:26,height:17,rx:8,fill:"#a9b5c1",stroke:"#8b99a7"});
+ path("M140 31v15",{stroke:"#e8eef3","stroke-width":1.5});
+ path("M54 111 C48 66 232 66 226 111 C245 186 200 267 140 274 C80 267 35 186 54 111Z",{fill:url("ceramic"),stroke:"#a0acb9","stroke-width":2});
+ path("M64 112 C59 76 221 76 216 112 C232 181 192 254 140 261 C88 254 48 181 64 112Z",{fill:"#f8fafc",stroke:"#bdc7d0","stroke-width":1.6});
+ path(bowl,{fill:url("inner"),stroke:"#c2ccd5","stroke-width":2});
+ const dirt=part("g",{"clip-path":url("clip"),fill:"#936039"});
+ const stain=(d,attrs={})=>path(d,attrs,dirt),dot=(cx,cy,r)=>part("circle",{cx,cy,r},dirt);
+ if(n===1)dot(182,136,3.5);
+ else if(n===2){dot(182,136,4);dot(88,159,3);dot(160,223,3.5)}
+ else if(n>=3){
+  stain("M184 112 Q194 121 184 141 Q177 153 174 141 Q180 126 176 119Z",{opacity:.9});dot(89,133,3.4);dot(175,151,3);
+  if(n>=4){stain("M88 118 Q78 129 84 150 Q96 167 99 154 L95 140 Q103 116 88 118Z",{opacity:.85});ellipse(160,224,7,4,{},dirt)}
+  if(n>=5){stain("M115 96 Q139 86 165 99 Q174 115 152 114 L135 107 Q112 118 115 96Z");stain("M189 164 Q199 171 182 194 Q176 203 171 195 Q181 177 180 170Z",{opacity:.8});dot(101,205,5)}
+  if(n>=6){stain("M81 148 Q74 180 92 206 Q106 229 125 233 L134 225 Q104 206 108 185 Q96 170 101 153 Q86 144 81 148Z",{opacity:.93});stain("M198 118 Q210 147 197 167 L184 157 Q183 140 187 119Z",{opacity:.85});ellipse(111,121,9,6,{},dirt)}
+  if(n>=7){stain("M75 102 Q89 89 116 91 Q136 97 120 118 Q103 136 101 153 Q87 171 73 153Z",{opacity:.94});stain("M168 194 Q186 177 199 180 Q194 216 162 235 L136 244 L118 230 Q146 227 168 194Z",{opacity:.92});ellipse(180,106,22,11,{},dirt)}
+  if(n>=8){stain("M74 104 Q99 78 151 91 Q184 83 209 110 L215 168 Q200 185 178 170 Q188 143 162 129 Q128 116 107 141 Q93 164 112 203 Q123 219 153 223 L188 205 Q198 223 160 242 L103 244 Q61 206 64 163Z",{fill:"#89572f",opacity:.88});stain("M88 110 Q111 100 134 107 M84 169 Q88 195 104 212 M176 109 Q192 116 194 138",{stroke:"#b48b60","stroke-width":5,"stroke-linecap":"round",fill:"none"})}
+ }
+ // Water overlays the stains so the illustrated criterion excludes submerged material.
+ ellipse(140,179,40,43,{fill:url("water"),stroke:"#a4c7d8","stroke-width":1.4});
+ ellipse(140,196,20,12,{fill:"#7fa9bb",opacity:.45});
+ path("M116 162 Q141 151 163 162 M123 174 Q141 167 157 174",{stroke:"#f0fbff","stroke-width":2.5,"stroke-linecap":"round",fill:"none",opacity:.8});
+ if(n>=9){const g=part("g",{fill:"#936039",stroke:"#80512c","stroke-width":.7});for(const d of ["M66 138 Q53 143 56 164 Q62 181 72 176 Q80 169 73 154 Q76 142 66 138Z","M213 183 Q228 180 216 211 Q205 225 201 213 Q204 194 213 183Z","M115 247 Q139 260 155 247 Q170 253 155 262 Q130 268 115 255Z"])path(d,{},g);ellipse(182,89,10,5,{transform:"rotate(18 182 89)"},g);part("circle",{cx:85,cy:96,r:4},g)}
+ if(n===10){const g=part("g",{fill:"#936039"});path("M49 193 Q36 206 50 231 Q61 244 69 238 Q71 225 61 213Z",{},g);path("M228 129 Q240 147 232 170 Q222 180 220 166Z",{},g);ellipse(181,57,9,5,{},g);part("circle",{cx:85,cy:44,r:3.5},g)}
+ if(n===0)path("M43 71v20 M33 81h20 M224 47v18 M215 56h18 M240 221v22 M229 232h22",{stroke:"#48a98b","stroke-width":2.5,"stroke-linecap":"round",fill:"none"});
  return svg;
 }
