@@ -1,6 +1,6 @@
 {
   "name": "Indice di Distruttività della Cacata",
-  "version": "1.5",
+  "version": "1.6",
   "description": "Valuta un singolo evento defecatorio su nove categorie.",
   "categories": [
     {
@@ -260,6 +260,233 @@
       "color": "#a12d59"
     },
     {
+      "id": "shredded",
+      "name": "Ass dilaniato",
+      "description": "Massa imponente e consistenza granitica.",
+      "rule": "Quantità ≥ 8 e liquidità ≤ 1.",
+      "any": [
+        {
+          "min": {
+            "GRA": 8
+          },
+          "max": {
+            "LIQ": 1
+          }
+        }
+      ],
+      "color": "#b82747"
+    },
+    {
+      "id": "birth",
+      "name": "Il parto",
+      "description": "Un evento che segna l’inizio di una nuova vita. Principalmente la tua.",
+      "rule": "GRA ≥ 8, LIQ ≤ 3 e SOF ≥ 8.",
+      "any": [
+        {
+          "min": {
+            "GRA": 8,
+            "SOF": 8
+          },
+          "max": {
+            "LIQ": 3
+          }
+        }
+      ],
+      "color": "#b64e68"
+    },
+    {
+      "id": "meteor",
+      "name": "Il meteorite",
+      "description": "Una massa considerevole precipita con violenza sulla superficie bersaglio.",
+      "rule": "GRA ≥ 9, LIQ ≤ 3 e ESP ≥ 8.",
+      "any": [
+        {
+          "min": {
+            "GRA": 9,
+            "ESP": 8
+          },
+          "max": {
+            "LIQ": 3
+          }
+        }
+      ],
+      "color": "#a66a14"
+    },
+    {
+      "id": "firecracker",
+      "name": "Il petardo",
+      "description": "Una quantità irrisoria accompagnata da energia sproporzionata.",
+      "rule": "GRA ≤ 2, ESP ≥ 8 e RUM ≥ 8.",
+      "any": [
+        {
+          "min": {
+            "ESP": 8,
+            "RUM": 8
+          },
+          "max": {
+            "GRA": 2
+          }
+        }
+      ],
+      "color": "#c34c24"
+    },
+    {
+      "id": "sniper",
+      "name": "Il cecchino",
+      "description": "Massima potenza, precisione chirurgica, danni collaterali trascurabili.",
+      "rule": "ESP ≥ 8, SAS ≤ 1 e STA ≤ 1.",
+      "any": [
+        {
+          "min": {
+            "ESP": 8
+          },
+          "max": {
+            "SAS": 1,
+            "STA": 1
+          }
+        }
+      ],
+      "color": "#547d64"
+    },
+    {
+      "id": "mural",
+      "name": "Il murale",
+      "description": "L’artista rimane pulito. La tela, decisamente meno.",
+      "rule": "STA ≥ 9 e SAS ≤ 2.",
+      "any": [
+        {
+          "min": {
+            "STA": 9
+          },
+          "max": {
+            "SAS": 2
+          }
+        }
+      ],
+      "color": "#97623d"
+    },
+    {
+      "id": "betrayal",
+      "name": "Il tradimento",
+      "description": "Una corsa disperata verso il bagno per un risultato profondamente deludente.",
+      "rule": "URG ≥ 9 e GRA ≤ 2.",
+      "any": [
+        {
+          "min": {
+            "URG": 9
+          },
+          "max": {
+            "GRA": 2
+          }
+        }
+      ],
+      "color": "#b82747"
+    },
+    {
+      "id": "silentkiller",
+      "name": "L’assassino silenzioso",
+      "description": "Nessun preavviso acustico. Conseguenze olfattive devastanti.",
+      "rule": "PUZ ≥ 9 e RUM ≤ 1.",
+      "any": [
+        {
+          "min": {
+            "PUZ": 9
+          },
+          "max": {
+            "RUM": 1
+          }
+        }
+      ],
+      "color": "#657c21"
+    },
+    {
+      "id": "nutella",
+      "name": "La Nutella",
+      "description": "Una consistenza spalmabile che rende la pulizia interminabile.",
+      "rule": "LIQ da 4 a 6 e SAS ≥ 9.",
+      "any": [
+        {
+          "min": {
+            "LIQ": 4,
+            "SAS": 9
+          },
+          "max": {
+            "LIQ": 6
+          }
+        }
+      ],
+      "color": "#80502f"
+    },
+    {
+      "id": "trojan",
+      "name": "Il cavallo di Troia",
+      "description": "Sembrava un evento innocuo. Non lo era.",
+      "rule": "URG ≤ 2 e ESP ≥ 8.",
+      "any": [
+        {
+          "min": {
+            "ESP": 8
+          },
+          "max": {
+            "URG": 2
+          }
+        }
+      ],
+      "color": "#7851b2"
+    },
+    {
+      "id": "ghost",
+      "name": "Il fantasma",
+      "description": "Nessuna prova materiale, olfattiva o acustica.",
+      "rule": "SAS = 0, STA = 0, PUZ ≤ 1 e RUM ≤ 1.",
+      "any": [
+        {
+          "min": {},
+          "max": {
+            "SAS": 0,
+            "STA": 0,
+            "PUZ": 1,
+            "RUM": 1
+          }
+        }
+      ],
+      "color": "#8295ae"
+    },
+    {
+      "id": "zen",
+      "name": "L’evacuazione zen",
+      "description": "La perfetta armonia tra corpo, mente e ceramica.",
+      "rule": "SOF = 0, URG ≤ 2, SAS ≤ 1, STA ≤ 1 e PUZ ≤ 2.",
+      "any": [
+        {
+          "min": {},
+          "max": {
+            "SOF": 0,
+            "URG": 2,
+            "SAS": 1,
+            "STA": 1,
+            "PUZ": 2
+          }
+        }
+      ],
+      "color": "#16834b"
+    },
+    {
+      "id": "urination",
+      "name": "Pisciata dall’ass",
+      "description": "La distinzione tra minzione e defecazione diventa puramente anatomica.",
+      "rule": "Liquidità ≥ 9.",
+      "any": [
+        {
+          "min": {
+            "LIQ": 9
+          },
+          "max": {}
+        }
+      ],
+      "color": "#328fc5"
+    },
+    {
       "id": "eruption",
       "name": "L’eruzione",
       "description": "Espulsione violenta e liquida.",
@@ -373,6 +600,36 @@
         }
       ],
       "color": "#2466ad"
+    },
+    {
+      "id": "concrete",
+      "name": "Il cemento armato",
+      "description": "Un materiale dalle proprietà meccaniche di interesse ingegneristico.",
+      "rule": "Liquidità = 0.",
+      "any": [
+        {
+          "min": {},
+          "max": {
+            "LIQ": 0
+          }
+        }
+      ],
+      "color": "#8a8175"
+    },
+    {
+      "id": "flatwhite",
+      "name": "Flat White",
+      "description": "La carta igienica rimane immacolata.",
+      "rule": "Sporcizia dell’ass = 0.",
+      "any": [
+        {
+          "min": {},
+          "max": {
+            "SAS": 0
+          }
+        }
+      ],
+      "color": "#16834b"
     },
     {
       "id": "mixed",
