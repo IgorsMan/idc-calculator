@@ -1,6 +1,6 @@
 # IDC — Indice di Distruttività della Cacata
 
-Versione 1.5
+Versione 1.6
 
 Applicazione statica in italiano per valutare un evento defecatorio attraverso nove categorie. Progetto sperimentale, non diagnostico.
 
@@ -21,6 +21,13 @@ Apri http://127.0.0.1:8000. Non aprire direttamente index.html: il browser potre
 - Cronologia locale, eliminazione degli eventi, media e record per configurazione identica.
 - Protocollo completo consultabile nella pagina Protocollo.
 - Legenda delle classi di distruttività e interfaccia responsive con modalità scura.
+
+## Novità 1.6
+
+- 24 fenotipi complessivi, con 15 nuove regole e icone SVG dedicate. Il primo criterio soddisfatto in ordine di priorità è dominante; gli altri sono secondari. Profilo misto è solo il fallback.
+- Referto, cronologia e PNG mostrano i fenotipi applicabili e le relative icone. Gli eventi con regole storiche conservano la classificazione originale.
+- Controllo degli aggiornamenti PWA all’avvio, al ritorno in primo piano e online, e ogni minuto; banner di attivazione. La cronologia locale non viene cancellata. La valutazione in corso viene conservata nella sessione se la configurazione delle categorie è compatibile.
+- Formula, pesi, categorie, criteri e classi invariati.
 
 ## Novità 1.5
 
@@ -73,7 +80,7 @@ La cronologia usa localStorage, non un database remoto. Ogni evento conserva dat
 
 Per un repository personale con GitHub Free, rendi pubblico il repository solo quando sei pronto. Apri Settings → Pages, scegli Deploy from a branch, branch main e cartella / (root), poi Save. Il sito sarà disponibile all'indirizzo https://igorsman.github.io/idc-calculator/ dopo il completamento del deploy. Verifica prima la visibilità desiderata: un sito Pages può essere pubblico anche se il repository è privato su un piano compatibile.
 
-Per le release successive, incrementare anche la versione della cache in service-worker.js quando cambia l’applicazione. Il service worker aggiorna il pacchetto al successivo ciclo di installazione; chiudere le schede precedenti per attivarlo.
+Per le release successive, incrementare anche la versione della cache in service-worker.js quando cambia l’applicazione. Il service worker scarica il pacchetto aggiornato e mostra il banner di attivazione. Per passare da una versione precedente alla 1.6, può essere necessario chiudere tutte le finestre IDC e riaprire l’app online.
 
 ## Verifiche prima della pubblicazione
 
