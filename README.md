@@ -10,7 +10,7 @@
 
 # IDC — Indice di Distruttività della Cacata
 
-Versione 1.7
+Versione 1.8
 
 Applicazione statica in italiano per valutare un evento defecatorio attraverso nove categorie. Progetto sperimentale, non diagnostico.
 
