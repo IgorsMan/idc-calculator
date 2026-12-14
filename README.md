@@ -1,3 +1,13 @@
+# IDC v1.8 — Experience Update
+
+- IDC Signature: favicon, Apple Touch, PNG 192/512 e manifest maskable.
+- Home, navigazione mobile, Classic/Midnight/Imperial e tema di sistema.
+- Calcolatore classico o guidato, ripristino locale della bozza.
+- Passport locale: UUID, 1.024 nickname, avatar e titoli. Otto achievement persistenti, senza premi per dolore o distruttività.
+- Studio: temi indipendenti, PNG completo, compatto e 1080×1920, immagini di scoperte e titoli. Firma opzionale anche nei link Battle.
+- Backup JSON compatibile con v1.7; ripristino facoltativo del Passport. Nessun backend; i nickname non sono unici né autenticati.
+- Formula, categorie e regole fenotipiche invariate. Service worker v1.8 con aggiornamento esplicito.
+
 # IDC — Indice di Distruttività della Cacata
 
 Versione 1.7
