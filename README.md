@@ -1,6 +1,6 @@
 # IDC — Indice di Distruttività della Cacata
 
-Versione 1.6
+Versione 1.7
 
 Applicazione statica in italiano per valutare un evento defecatorio attraverso nove categorie. Progetto sperimentale, non diagnostico.
 
@@ -21,6 +21,14 @@ Apri http://127.0.0.1:8000. Non aprire direttamente index.html: il browser potre
 - Cronologia locale, eliminazione degli eventi, media e record per configurazione identica.
 - Protocollo completo consultabile nella pagina Protocollo.
 - Legenda delle classi di distruttività e interfaccia responsive con modalità scura.
+
+## Novità 1.7
+
+- Pantheon fecale: 24 schede, prima osservazione, frequenze, animazione di scoperta e vibrazione dove supportata. Le scoperte derivano dallo storico salvato, inclusi i fenotipi secondari.
+- Referti narrativi deterministici offline, nel risultato, nello storico, nel testo e nel PNG.
+- IDC Battle: link con fragment, nove voti, versione e firma del protocollo. Il confronto richiede categorie e classi compatibili; nessun vincitore, nessuna autenticazione e nessuna garanzia di autenticità del codice.
+- Backup JSON con schema 1, importazione con validazione, deduplicazione e ricalcolo; CSV con separatore punto e virgola. I file e i link contengono dati privati: condividere volontariamente.
+- Nessun backend, nessuna variazione alla formula o al protocollo.
 
 ## Novità 1.6
 
