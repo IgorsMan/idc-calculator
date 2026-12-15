@@ -1,0 +1,26 @@
+name: IDC Foundation checks
+on:
+  pull_request:
+  push:
+    branches: [main, "release/v1.9"]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax and domain tests
+        run: |
+          for f in *.js *.mjs; do node --check "$f"; done
+          node --test tests/core.test.mjs
+      - name: Install browser test runner
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium webkit
+      - name: Real browser regression tests
+        run: node tests/browser.mjs
