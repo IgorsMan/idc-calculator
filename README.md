@@ -1,3 +1,16 @@
+# IDC v1.9 — Foundation Update
+
+Stability & Bug Fix · Core Architecture · Persistence Engine. Nessun backend o account remoto.
+
+- Manrope (SIL OFL 1.1) locale, tre temi coerenti, report Canvas uniformi, layout Storia dedicato.
+- App 1.9 e protocollo 1.6 separati. Registro delle configurazioni storiche; i protocolli non verificati restano leggibili ma non alimentano Pantheon o Battle.
+- IndexedDB (`idc-foundation`, schema 1): eventi normalizzati, protocolli SHA-256, stato, bozze, metadati, quarantena e outbox riservata al futuro. Operazioni transazionali, protezione multi-tab e migrazione idempotente. Le copie legacy restano disponibili fino alla rimozione esplicita o all’eliminazione dello storico. Non riaprire v1.8 dopo la migrazione: le vecchie scritture non sono importate automaticamente.
+- Recupero delle bozze e dati legacy da Impostazioni → Diagnostica e privacy. IndexedDB non è un backup permanente: esportare periodicamente JSON.
+- Backup v1 compatibile; importazione transazionale, deduplicazione, validazione e ricalcolo. Ripristino Passport facoltativo: gli achievement da file non autenticati vengono ricalcolati dagli eventi, quelli Battle/backup vanno riconquistati.
+- Firma report e Battle separate, CSP senza script inline/eval, nessuna richiesta di font esterna, nessun invio di dati al server.
+- Test: `node --test tests/core.test.mjs`; browser suite `npm install --no-save playwright@1.56.1`, `npx playwright install chromium webkit`, `node tests/browser.mjs`.
+- Il codice è ancora vanilla JS: core e database sono ES Modules; il refactoring delle view rimane incrementale. Il cloud è fuori scope.
+
 # IDC v1.8 — Experience Update
 
 - IDC Signature: favicon, Apple Touch, PNG 192/512 e manifest maskable.
@@ -10,7 +23,7 @@
 
 # IDC — Indice di Distruttività della Cacata
 
-Versione 1.8
+Versione applicazione 1.9 · protocollo 1.6
 
 Applicazione statica in italiano per valutare un evento defecatorio attraverso nove categorie. Progetto sperimentale, non diagnostico.
 
